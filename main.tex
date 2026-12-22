@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Akihiro Maeda},pdftitle={The index of a Weyl algebra endomorphism is the degree of its central reductions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Spec}{\operatorname{Spec}}
+\title{The index of a Weyl algebra endomorphism is the degree of its central reductions}
+\author{Akihiro Maeda}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\varphi$ be an endomorphism of the $n$-th Weyl algebra over a field of characteristic zero, and let $r$ be the dimension of the skew field of fractions over the image of its extension. We prove that for all closed points of a dense open subset of a model over a finitely generated ring, the reduction of $\varphi$ has the same index $r$, and that $r$ equals the degree of the polynomial map induced on the $p$-centre. Over a number field this holds for all but finitely many primes. The point is the inequality that the index cannot drop on reduction. It follows from a left multiplication representation whose first column identities survive reduction.
+\end{abstract}
+
+\section{Statement}
+Let $K$ be a field of characteristic $0$ and $A=A_n(K)$ the Weyl algebra with generators $x_1,\dots,x_n,\partial_1,\dots,\partial_n$ and relations $[\partial_i,x_j]=\delta_{ij}$, all other generators commuting. Let $D$ be its skew field of fractions. Every $K$-algebra endomorphism $\varphi$ of $A$ is injective, since $A$ is simple, and therefore extends to an embedding $\varphi:D\to D$. We regard $D$ as a right vector space over $\varphi(D)$ by $u\cdot c=u\varphi(c)$ and call its dimension
+\[
+ \operatorname{ind}\varphi=[D:\varphi(D)]_{\rm right}
+\]
+the index of $\varphi$. It is finite by Lauritzen and Thomsen \cite[Proposition 4.2]{LT1}, who bound it by $(\deg\varphi)^{2n}$. The left index is defined in the same way; in characteristic zero the two agree by \cite{LT2}, and this also follows from the argument below.
+
+Choose a finitely generated $\ZZ$-subalgebra $R\subset K$ containing the coefficients of the images of the generators. For a closed point $s\in\Spec R$ with finite residue field $k_s$ of characteristic $p$, write $A_s=A_n(k_s)$, $D_s$ for its skew field of fractions, $\varphi_s:A_s\to A_s$ for the reduction, $Z_s=k_s[x_1^p,\dots,\partial_n^p]$ for the centre of $A_s$ and $F_s$ for its field of fractions. Every endomorphism of $A_s$ maps $Z_s$ into $Z_s$ \cite[Theorem 1.7(iii)]{LT1}. The restriction is a polynomial map
+\[
+ \varphi_{Z,s}:\mathbb A^{2n}_{k_s}\longrightarrow\mathbb A^{2n}_{k_s},
+\]
+the central reduction of $\varphi$. When $\varphi_s$ is injective it is dominant, and its degree is $[F_s:\varphi_s(F_s)]$.
+
+\begin{theorem}\label{main}
+There are a finitely generated $\ZZ$-subalgebra $R\subset K$ as above and a nonempty open subset $U\subset\Spec R$ such that for every closed point $s\in U$ the reduction $\varphi_s$ is injective and
+\[
+ \operatorname{ind}\varphi=[D:\varphi(D)]_{\rm left}=[D_s:\varphi_s(D_s)]_{\rm right}=[D_s:\varphi_s(D_s)]_{\rm left}=\deg\varphi_{Z,s}.
+\]
+The same holds for the closed points of a nonempty open subset of $\Spec R_0$ for any finitely generated $\ZZ$-subalgebra $R_0\subset K$ containing the coefficients of $\varphi$. In particular, if the coefficients lie in a number field, the equality holds for all primes outside a finite set.
+\end{theorem}
+
+The equality between the index in characteristic $p$ and the degree of the central reduction follows from the square of field and skew field extensions in the proof of \cite[Lemma 4.1]{LT1}, where it is stated for degree one. Transporting finitely many relations to characteristic $p$, as in the proof of \cite[Theorem 4.3]{LT1}, bounds the index in characteristic $p$ from above. The content of Theorem~\ref{main} is the reverse inequality: a basis remains independent after reduction. Relations in characteristic $p$ have no reason to lift to characteristic zero, so the independence is not formal. We obtain it from finitely many identities in a matrix representation, which reduce and then control all relations at once. Lauritzen and Thomsen suggested reduction to positive characteristic as a route to the equality of left and right indices \cite[Remark 4.4(i)]{LT1}; the argument below gives this equality in that way, while \cite{LT2} proves it by bimodule duality.
+
+\section{A right basis and the left multiplication representation}
+\begin{lemma}\label{basis}
+There is a basis $b_1=1,b_2,\dots,b_r$ of $D$ over $\varphi(D)$ with all $b_i\in A$.
+\end{lemma}
+\begin{proof}
+Let $V\subset D$ be the right $\varphi(D)$-span of $A$. It has finite dimension, contains $1$, and is stable under left multiplication by every $a\in A$. For $a\ne0$, left multiplication by $a$ is an injective right-linear endomorphism of $V$, hence bijective, so $a^{-1}V=V$. Every element of $D$ has the form $a^{-1}b$ with $a,b\in A$, hence $V=D$. Extend $1$ to a basis using elements of $A$.
+\end{proof}
+
+Left multiplication by $a\in A$ commutes with the right action of $\varphi(D)$. Define $\rho(a)\in M_r(D)$ by
+\[
+ a\,b_j=\sum_{i=1}^r b_i\,\varphi(\rho(a)_{ij}).
+\]
+Then $\rho:A\to M_r(D)$ is a homomorphism of $K$-algebras: expanding $(ab)b_j$ first by $b$ and then by $a$ gives $\rho(ab)=\rho(a)\rho(b)$. Let $e_1,\dots,e_r$ be the standard column vectors, on which matrices act from the left and scalars from $D$ from the right. Since $b_i\cdot1=b_i\varphi(1)$ and $\varphi(c)\cdot1=b_1\varphi(c)$,
+\begin{equation}\label{first}
+ \rho(b_i)e_1=e_i,\qquad \rho(\varphi(c))e_1=e_1c\qquad(c\in A).
+\end{equation}
+
+Let $g$ run over the $2n$ generators and put $M_g=\rho(g)$. We record the following finite list of identities in $D$:
+\begin{enumerate}
+\item[(I1)] the Weyl relations among the matrices $M_g$;
+\item[(I2)] $\rho(b_i)e_1=e_i$ for $1\le i\le r$, where $\rho(b_i)$ is the noncommutative polynomial in the $M_g$ given by $b_i$;
+\item[(I3)] $\rho(\varphi(g))e_1=e_1g$ for every generator $g$, with $\rho(\varphi(g))$ expressed in the $M_g$ in the same way;
+\item[(I4)] $g\,b_j=\sum_i b_i\,\varphi\big((M_g)_{ij}\big)$ for every generator $g$ and every $j$.
+\end{enumerate}
+
+\section{Reduction of finitely many identities}
+Each entry of each $M_g$ is a right fraction $uv^{-1}$ with $u,v\in A$ and $v\ne0$. Each identity above is an equality between elements of $D$ obtained from finitely many elements of $A$ by sums, products, the map $\varphi$ and inverses of finitely many nonzero elements. Such an identity can be rewritten as finitely many equalities in $A$ together with finitely many conditions that certain elements of $A$ are nonzero. Indeed, a sum $uv^{-1}+u'v'^{-1}$ is computed from a common right multiple $va=v'a'\ne0$; a product $v^{-1}u'$ is rewritten as $u''v''^{-1}$ by a relation $u'v''=vu''$ with $v''\ne0$; and two right fractions $uv^{-1}$ and $u'v'^{-1}$ are equal exactly when $uc=u'c'$ and $vc=v'c'\ne0$ for some $c,c'$. The map $\varphi$ sends $uv^{-1}$ to $\varphi(u)\varphi(v)^{-1}$. We fix one such set of witnesses for all the identities (I1)--(I4).
+
+Enlarge $R$ so that it contains all coefficients of the witnesses, of the $b_i$, and of the images under $\varphi$ of all elements involved. For each element that must be nonzero, choose a nonzero coefficient of its normal ordered expansion and invert it in $R$. Then for every closed point $s$ of $\Spec R$ the reduced witnesses satisfy the same equalities in $A_s$, and the reduced elements required to be nonzero stay nonzero. Since $A_s$ is an Ore domain, the same computation in $D_s$ yields the reduced identities (I1)--(I4), with $\varphi_s$ in (I4) applied to fractions whose denominators have nonzero image.
+
+\section{Proof of Theorem \ref{main}}
+Fix a closed point $s$ of $\Spec R$ for the ring $R$ of the previous section. By (I1) and the presentation of $A_s$ by generators and Weyl relations over $k_s$, the reduced matrices define a homomorphism of $k_s$-algebras $\rho_s:A_s\to M_r(D_s)$. Write $b_{i,s}\in A_s$ for the reductions, so $b_{1,s}=1$.
+
+\emph{Step 1: the first column identity.} Let $T$ be the set of $a\in A_s$ with $\rho_s(\varphi_s(a))e_1=e_1a$. It contains $k_s$ and, by (I3), the generators. It is closed under sums, and under products since
+\[
+ \rho_s(\varphi_s(ab))e_1=\rho_s(\varphi_s(a))\,\rho_s(\varphi_s(b))e_1=\rho_s(\varphi_s(a))\,e_1b=e_1ab ,
+\]
+where we used that left multiplication by a matrix commutes with right multiplication by a scalar. Hence $T=A_s$. In particular $\varphi_s(a)=0$ implies $e_1a=0$, so $\varphi_s$ is injective and extends to $D_s$.
+
+\emph{Step 2: independence.} Suppose $\sum_i b_{i,s}\varphi_s(c_i)=0$ with $c_i\in D_s$. After a common right denominator $c_i=d_iw^{-1}$ and multiplication by $\varphi_s(w)$ on the right, we may assume $c_i\in A_s$. Applying $\rho_s$ and evaluating on $e_1$, using (I2) and Step 1,
+\[
+ 0=\sum_i\rho_s(b_{i,s})\,\rho_s(\varphi_s(c_i))e_1=\sum_i\rho_s(b_{i,s})\,e_1c_i=\sum_i e_ic_i .
+\]
+Hence all $c_i=0$, and $[D_s:\varphi_s(D_s)]_{\rm right}\ge r$.
+
+\emph{Step 3: spanning.} By (I4) the right $\varphi_s(D_s)$-span $V_s$ of the $b_{i,s}$ is stable under left multiplication by the generators, hence by $A_s$, and it contains $1$. The argument of Lemma~\ref{basis} gives $V_s=D_s$. Thus $[D_s:\varphi_s(D_s)]_{\rm right}=r$.
+
+\emph{Step 4: the centre.} The algebra $A_s$ is free of rank $p^{2n}$ over its centre $Z_s$ \cite[Theorem 1.7]{LT1}, and $D_s=A_s\otimes_{Z_s}F_s$ \cite[Lemma 4.1]{LT1}. Hence $D_s$ has dimension $p^{2n}$ over its centre $F_s$. Since $\varphi_s$ is injective, $\varphi_s(D_s)$ is a skew field with centre $\varphi_s(F_s)$ of the same dimension $p^{2n}$, and $\varphi_s(F_s)\subset F_s$. Computing the dimension of $D_s$ over the central subfield $\varphi_s(F_s)$ through $F_s$ and through $\varphi_s(D_s)$ gives
+\[
+ p^{2n}[F_s:\varphi_s(F_s)]=[D_s:\varphi_s(F_s)]=[D_s:\varphi_s(D_s)]_{\rm right}\,p^{2n}.
+\]
+The same computation applies to left dimensions. Hence both indices at $s$ equal $\deg\varphi_{Z,s}=r$. Running Lemma~\ref{basis} and Steps 1--3 with left and right exchanged, that is, with a left basis and the right multiplication representation into matrices acting on rows, shows in the same way that the left index of $\varphi$ equals the left index at $s$, after enlarging $R$ once more. Hence the left index of $\varphi$ is also $r$.
+
+\emph{Step 5: another base ring.} Let $R_0\subset K$ be a finitely generated $\ZZ$-algebra containing the coefficients of $\varphi$, and enlarge $R$ to contain $R_0$; inverting further elements, Steps 1--4 hold at all closed points of $\Spec R$. The morphism $\Spec R\to\Spec R_0$ is dominant and of finite type, so by Chevalley's theorem its image contains a nonempty open set $U_0$. Let $s_0\in U_0$ be closed. Its fibre is a nonempty scheme of finite type over $k_{s_0}$ and has a closed point $s$, which is closed in $\Spec R$ because $R$ is a Jacobson ring; $k_s$ is a finite extension of $k_{s_0}$. Then $A_{s_0}\subset A_s$, so $\varphi_{s_0}$ is injective, and Step 4 applies at $s_0$. The central reduction at $s$ is the base change of the one at $s_0$, and the degree of a dominant polynomial endomorphism of affine space does not change under extension of the base field. Hence the index at $s_0$ equals $r$. For a number field one takes $R_0$ to be a localization of the ring of integers at finitely many primes. \qed
+
+\begin{remark}
+Theorem~\ref{main} does not assert the equality at every specialization when $K$ has transcendental coefficients. It also does not identify the central reduction with a map defined in characteristic zero. For the endomorphisms of $A_2$ of the two types studied in \cite{M}, the index is the degree of an explicit classical map; combined with Theorem~\ref{main}, that degree is the degree of the central reductions for almost all $p$.
+\end{remark}
+
+\begin{corollary}
+An endomorphism $\varphi$ of $A_n(K)$ is an automorphism if and only if its central reductions are birational at the closed points of a nonempty open subset of $\Spec R$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{main} the condition is equivalent to $\operatorname{ind}\varphi=1$, that is, $\varphi(D)=D$. By \cite[Theorem 4.3]{LT1} this implies that $\varphi$ is an automorphism. The converse is clear.
+\end{proof}
+
+\paragraph{Disclosure.}
+OpenAI Codex found the argument. Claude checked it, wrote this account of it and carried out the literature review. This preprint has not undergone independent human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{LT1} N. Lauritzen and J. F. Thomsen, Two properties of endomorphisms of Weyl algebras, J. Algebra 479 (2017), 137--158. \url{https://doi.org/10.1016/j.jalgebra.2016.12.036}
+\bibitem{LT2} N. Lauritzen and J. F. Thomsen, Bimodule duality and Artin's problem for skew field extensions, preprint (2026). \url{https://arxiv.org/abs/2610.15469}
+\bibitem{M} A. Maeda, Index and classical degree for endomorphisms of the second Weyl algebra, preprint (2026). \url{https://doi.org/10.5281/zenodo.25416466}
+\end{thebibliography}
+\end{document}
